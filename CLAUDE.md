@@ -19,6 +19,7 @@ Ce site fait partie des projets AutoFlowGP gérés depuis `dagp-work/autoflowgp-
 | Skill | Origine | Quand |
 |---|---|---|
 | `charte-autoflowgp` | hub | Avant d'écrire ou styliser quoi que ce soit (ton, couleurs, classes). |
+| `impeccable` | hub | Design : critique, finition, responsive, nouvelle page (`/impeccable …`). Fiche produit : `PRODUCT.md`. |
 | `nouvel-article` | site | Nouvel article de blog. |
 | `nouvelle-page-service` | site | Nouvelle page d'offre, secteur ou landing. |
 | `verif-avant-deploy` | site | Avant un push/merge sur `main`, ou après toute modification de contenu. |
