@@ -3,133 +3,165 @@ layout: layouts/base.njk
 title: Accueil
 description: "Automatisation de workflows et intégrations no-code pour pros."
 ---
-{# Hiérarchie visuelle : hero = typo géante + plan · bénéfices = bento en verre · méthode = numéros en contour · CTA = verre cannelé #}
+{#
+  Accueil « profondeur » : même monde Blueprint × Liquid Glass, composition cassée.
+  Rythme : hero en affiche (titre + pile 3D) → bandeau pleine largeur incliné → bento élargi
+  → méthode en colonne collante → packs en relief → CTA pleine largeur.
+  3D légère : CSS (perspective) + /assets/js/depth.js (inclinaison au survol, parallaxe).
+  Tout est statique si l'appareil demande moins d'animations.
+#}
 
-<!-- Hero -->
-<section class="relative pt-6 pb-14 md:pt-12 md:pb-20">
-  <div class="orb absolute right-0 top-10 h-40 w-40 md:h-64 md:w-64 opacity-90 -z-0 hidden sm:block" aria-hidden="true"></div>
+<!-- Hero : titre en affiche à gauche, workflow en pile 3D à droite -->
+<section class="hero-grid relative pt-2 pb-12 md:pt-8 md:pb-20">
+  <div class="hero-copy relative z-10">
+    <p class="eyebrow">// Automatisation no-code · Île-de-France</p>
+    <h1 class="mt-5 text-poster text-slate-900 dark:text-white">
+      <span class="block">Gagnez du temps.</span>
+      <span class="block text-outline text-primary-700 dark:text-primary-400">Réduisez</span>
+      <span class="block text-brand">les erreurs.</span>
+    </h1>
+  </div>
 
-  <p class="eyebrow">// Automatisation no-code · Île-de-France</p>
-  <h1 class="relative mt-5 text-giant text-slate-900 dark:text-white">
-    Gagnez du temps.<br>
-    <span class="text-outline text-primary-700 dark:text-primary-400">Réduisez</span> <span class="text-brand">les erreurs.</span>
-  </h1>
-
-  <div class="mt-8 grid md:grid-cols-[1fr_auto] gap-8 items-end">
-    <div>
-      <p class="max-w-xl text-lg text-slate-600 dark:text-slate-400">AutoFlowGP connecte Make, Stripe, Notion et Webflow pour exécuter vos tâches 24/7.</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/services/" class="btn-primary">Voir les packs</a>
-        <a href="/contact/" class="btn-ghost">Parler de votre cas</a>
-      </div>
+  {# Pile 3D : les étapes d'un workflow type, empilées comme des plaques de verre. Décoratif. #}
+  <div class="hero-stack stack3d" data-stack aria-hidden="true">
+    <div class="scene">
+      <div class="layer layer-base blueprint" style="--i:0"><span class="layer-tag">fig. 01 — un workflow type</span></div>
+      <div class="layer" style="--i:1"><span class="layer-num">01</span><span class="layer-name">formulaire</span><span class="layer-dot"></span></div>
+      <div class="layer" style="--i:2"><span class="layer-num">02</span><span class="layer-name">Make</span><span class="layer-dot"></span></div>
+      <div class="layer" style="--i:3"><span class="layer-num">03</span><span class="layer-name">Notion</span><span class="layer-dot"></span></div>
+      <div class="layer layer-top" style="--i:4"><span class="layer-num">04</span><span class="layer-name">Stripe → facture ✓</span><span class="brand-rule layer-rule"></span></div>
+      <div class="orb scene-orb"></div>
     </div>
+  </div>
 
-    {# Schéma ASCII : purement illustratif, masqué aux lecteurs d'écran #}
-    <div class="glass crosshairs hidden md:block !p-5" aria-hidden="true">
-      <p class="eyebrow !text-[10px] mb-3">fig. 01 — un workflow type</p>
-      <pre class="ascii">
- [ formulaire ] ──┐
-                  ▼
- [ email ] ──▶ ( Make ) ──▶ [ Notion ]
-                  │
-                  └──▶ [ Stripe ] ──▶ facture ✓</pre>
+  <div class="hero-lede relative z-10">
+    <p class="max-w-md text-lg text-slate-600 dark:text-slate-400">AutoFlowGP connecte Make, Stripe, Notion et Webflow pour exécuter vos tâches 24/7.</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="/services/" class="btn-primary">Voir les packs</a>
+      <a href="/contact/" class="btn-ghost">Parler de votre cas</a>
     </div>
   </div>
 </section>
 
-<!-- Stack -->
-<section class="border-y py-5" aria-label="Outils utilisés">
-  <ul class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-sm uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-    <li>Make</li><li class="hidden sm:list-item" aria-hidden="true">·</li><li>Stripe</li><li class="hidden sm:list-item" aria-hidden="true">·</li><li>Notion</li><li class="hidden sm:list-item" aria-hidden="true">·</li><li>Webflow</li><li class="hidden sm:list-item" aria-hidden="true">·</li><li>Zapier</li>
-  </ul>
+<!-- Outils : bandeau pleine largeur, légèrement incliné, qui défile -->
+<section class="bleed tool-band" aria-label="Outils utilisés">
+  <div class="tool-band-strip">
+  <div class="tool-band-inner">
+    <ul class="tool-track">
+      <li>Make</li><li>Stripe</li><li>Notion</li><li>Webflow</li><li>Zapier</li>
+    </ul>
+    <ul class="tool-track" aria-hidden="true">
+      <li>Make</li><li>Stripe</li><li>Notion</li><li>Webflow</li><li>Zapier</li>
+    </ul>
+  </div>
+  </div>
 </section>
 
-<!-- Bénéfices + ce que j’automatise : grille bento -->
-<section class="mt-16">
-  <p class="eyebrow">// 01 — Ce que vous y gagnez</p>
-  <h2 class="mt-3 title-xl max-w-3xl">Vos tâches répétitives, <span class="text-outline">sans vous.</span></h2>
-
-  <div class="bento mt-8">
-    <!-- Tuile géante 24/7 -->
-    <div class="card contour-lines overflow-hidden sm:col-span-2 lg:col-span-4 lg:row-span-2 flex flex-col justify-between min-h-[18rem]">
-      <p class="eyebrow relative z-10">Exécution continue</p>
-      <div class="relative z-10">
-        <p class="font-black leading-none tracking-tighter text-mega text-primary-700 dark:text-primary-400" aria-hidden="true">24<span class="text-outline">/7</span></p>
-        <h3 class="mt-2 text-2xl font-semibold">Temps gagné</h3>
-        <p class="mt-1 max-w-md text-slate-600 dark:text-slate-400">Moins d’opérations manuelles. Plus d’exécution. Vos scénarios tournent même quand la boutique est fermée.</p>
+<!-- Bénéfices : section plus large que le reste, en-tête asymétrique -->
+<section class="bleed mt-24 md:mt-32">
+  <div class="wide">
+    <div class="grid lg:grid-cols-12 gap-6 items-end">
+      <div class="lg:col-span-8">
+        <p class="eyebrow">// 01 — Ce que vous y gagnez</p>
+        <h2 class="mt-3 title-xl">Vos tâches répétitives, <span class="text-outline">sans vous.</span></h2>
       </div>
+      <p class="lg:col-span-4 text-slate-600 dark:text-slate-400 lg:pb-2">Relances, devis, factures, rendez-vous&nbsp;: ce qui revient chaque semaine tourne tout seul, et vous gardez la main.</p>
     </div>
 
-    <!-- Moins d’erreurs : journal ASCII -->
-    <div class="card lg:col-span-2">
-      <h3 class="font-semibold">Moins d’erreurs</h3>
-      <p class="mt-2 text-slate-600 dark:text-slate-400">Contrôles, relances et logs intégrés.</p>
-      <pre class="ascii mt-4" aria-hidden="true">&gt; relance envoyée      [ok]
+    <div class="bento mt-12">
+      <!-- Tuile géante 24/7 : le chiffre déborde de la carte -->
+      <div class="card contour-lines sm:col-span-2 lg:col-span-4 lg:row-span-2 flex flex-col justify-between min-h-[20rem]" data-tilt>
+        <p class="eyebrow relative z-10">Exécution continue</p>
+        <div class="relative z-10">
+          <p class="mega-247 font-black leading-none tracking-tighter text-primary-700 dark:text-primary-400" data-depth="0.12" aria-hidden="true">24<span class="text-outline">/7</span></p>
+          <h3 class="mt-2 text-2xl font-semibold">Temps gagné</h3>
+          <p class="mt-1 max-w-md text-slate-600 dark:text-slate-400">Moins d’opérations manuelles. Plus d’exécution. Vos scénarios tournent même quand la boutique est fermée.</p>
+        </div>
+      </div>
+
+      <!-- Moins d’erreurs : journal ASCII -->
+      <div class="card lg:col-span-2" data-tilt>
+        <h3 class="font-semibold">Moins d’erreurs</h3>
+        <p class="mt-2 text-slate-600 dark:text-slate-400">Contrôles, relances et logs intégrés.</p>
+        <pre class="ascii mt-4" aria-hidden="true">&gt; relance envoyée      [ok]
 &gt; facture créée        [ok]
 &gt; doublon ignoré       [--]
 &gt; alerte si erreur     [on]</pre>
-    </div>
-
-    <!-- Visibilité : verre cannelé -->
-    <div class="card glass-fluted lg:col-span-2">
-      <h3 class="relative font-semibold">Visibilité</h3>
-      <p class="relative mt-2 text-slate-600 dark:text-slate-400">Dashboards Notion et alertes en temps réel.</p>
-      <div class="relative mt-5 flex items-end gap-1.5 h-14" aria-hidden="true">
-        <span class="w-3 rounded-t bg-primary-600/40 h-[30%]"></span><span class="w-3 rounded-t bg-primary-600/50 h-[45%]"></span>
-        <span class="w-3 rounded-t bg-primary-600/60 h-[40%]"></span><span class="w-3 rounded-t bg-primary-600/70 h-[65%]"></span>
-        <span class="w-3 rounded-t bg-primary-600/80 h-[60%]"></span><span class="w-3 rounded-t bg-primary-600 h-[85%]"></span>
       </div>
-    </div>
 
-    <!-- Ce que j’automatise : tuile large halftone -->
-    <div class="card halftone overflow-hidden sm:col-span-2 lg:col-span-6">
-      <h3 class="text-xl font-semibold">Ce que j’automatise</h3>
-      <ul class="relative z-10 mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-slate-700 dark:text-slate-300">
-        <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Emails et demandes clients</li>
-        <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Devis, factures et paiements (Stripe)</li>
-        <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Commandes et rendez-vous</li>
-        <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Synchronisation CRM / Notion</li>
-        <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Reporting, alertes et logs</li>
-        <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Programmation des publications sociales</li>
-      </ul>
+      <!-- Visibilité : verre cannelé -->
+      <div class="card glass-fluted lg:col-span-2" data-tilt>
+        <h3 class="relative font-semibold">Visibilité</h3>
+        <p class="relative mt-2 text-slate-600 dark:text-slate-400">Dashboards Notion et alertes en temps réel.</p>
+        <div class="relative mt-5 flex items-end gap-1.5 h-14" aria-hidden="true">
+          <span class="w-3 rounded-t bg-primary-600/40 h-[30%]"></span><span class="w-3 rounded-t bg-primary-600/50 h-[45%]"></span>
+          <span class="w-3 rounded-t bg-primary-600/60 h-[40%]"></span><span class="w-3 rounded-t bg-primary-600/70 h-[65%]"></span>
+          <span class="w-3 rounded-t bg-primary-600/80 h-[60%]"></span><span class="w-3 rounded-t bg-primary-600 h-[85%]"></span>
+        </div>
+      </div>
+
+      <!-- Ce que j’automatise : tuile large halftone, décalée -->
+      <div class="card halftone overflow-hidden sm:col-span-2 lg:col-span-5 lg:col-start-2" data-tilt>
+        <h3 class="text-xl font-semibold">Ce que j’automatise</h3>
+        <ul class="relative z-10 mt-4 grid sm:grid-cols-2 gap-3 text-slate-700 dark:text-slate-300">
+          <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Emails et demandes clients</li>
+          <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Devis, factures et paiements (Stripe)</li>
+          <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Commandes et rendez-vous</li>
+          <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Synchronisation CRM / Notion</li>
+          <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Reporting, alertes et logs</li>
+          <li class="flex gap-3"><span class="font-mono text-primary-700 dark:text-primary-400" aria-hidden="true">→</span>Programmation des publications sociales</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Méthode : numéros géants en contour, reliés comme sur un plan -->
-<section class="mt-20">
-  <p class="eyebrow">// 02 — Méthode</p>
-  <h2 class="mt-3 title-xl">Quatre temps. <span class="text-outline">Zéro flou.</span></h2>
-  <ol class="relative mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <li class="hidden lg:block absolute left-6 right-6 top-9 border-t border-dashed border-primary-600/40" aria-hidden="true"></li>
-    <li class="card"><span class="step-num" aria-hidden="true">01</span><h3 class="mt-3 font-semibold">Audit</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Diagnostic et priorisation.</p></li>
-    <li class="card"><span class="step-num" aria-hidden="true">02</span><h3 class="mt-3 font-semibold">Mise en place</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Workflows Make/Zapier, intégrations.</p></li>
-    <li class="card"><span class="step-num" aria-hidden="true">03</span><h3 class="mt-3 font-semibold">Tests</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Contrôles, relances, documentation.</p></li>
-    <li class="card"><span class="step-num" aria-hidden="true">04</span><h3 class="mt-3 font-semibold">Suivi</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Support et maintenance.</p></li>
+<!-- Méthode : titre collant à gauche, étapes en escalier à droite -->
+<section class="mt-28 md:mt-40 grid lg:grid-cols-12 gap-10">
+  <div class="lg:col-span-5">
+    <div class="lg:sticky lg:top-28">
+      <p class="eyebrow">// 02 — Méthode</p>
+      <h2 class="mt-3 title-xl">Quatre temps. <span class="text-outline">Zéro flou.</span></h2>
+      <p class="mt-5 max-w-sm text-slate-600 dark:text-slate-400">Une seule personne du diagnostic au suivi&nbsp;: celui qui fait l’audit est celui qui construit.</p>
+      <a href="/contact/" class="btn-ghost mt-6">Parler de votre cas</a>
+    </div>
+  </div>
+  <ol class="lg:col-span-7 steps">
+    <li class="step card" data-tilt><span class="step-ghost" data-depth="0.18" aria-hidden="true">01</span><div class="relative"><h3 class="text-xl font-semibold">Audit</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Diagnostic et priorisation.</p></div></li>
+    <li class="step card" data-tilt><span class="step-ghost" data-depth="0.18" aria-hidden="true">02</span><div class="relative"><h3 class="text-xl font-semibold">Mise en place</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Workflows Make/Zapier, intégrations.</p></div></li>
+    <li class="step card" data-tilt><span class="step-ghost" data-depth="0.18" aria-hidden="true">03</span><div class="relative"><h3 class="text-xl font-semibold">Tests</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Contrôles, relances, documentation.</p></div></li>
+    <li class="step card" data-tilt><span class="step-ghost" data-depth="0.18" aria-hidden="true">04</span><div class="relative"><h3 class="text-xl font-semibold">Suivi</h3><p class="mt-1 text-slate-600 dark:text-slate-400">Support et maintenance.</p></div></li>
   </ol>
 </section>
 
-<!-- Packs -->
-<section class="mt-20">
-  <p class="eyebrow">// 03 — Packs</p>
-  <h2 class="mt-3 title-xl">Trois packs. <span class="text-outline">Prix affichés.</span></h2>
-  <p class="mt-3 text-slate-600 dark:text-slate-400">Choisissez un point d’entrée. J’adapte ensuite.</p>
-  <div class="mt-8">
+<!-- Packs : en-tête centré, pack du milieu en relief -->
+<section class="mt-28 md:mt-40">
+  <div class="text-center">
+    <p class="eyebrow">// 03 — Packs</p>
+    <h2 class="mt-3 title-xl">Trois packs. <span class="text-outline">Prix affichés.</span></h2>
+    <p class="mt-3 text-slate-600 dark:text-slate-400">Choisissez un point d’entrée. J’adapte ensuite.</p>
+  </div>
+  <div class="packs-3d mt-14">
     {% include "components/pricing.njk" %}
   </div>
 </section>
 
-<!-- Sur-mesure : panneau en verre cannelé -->
-<section class="mt-20">
-  <div class="card glass-fluted soft-3d overflow-hidden !p-8 md:!p-14">
-    <div class="orb absolute -right-16 -bottom-20 h-64 w-64 opacity-70 hidden md:block" aria-hidden="true"></div>
-    <div class="relative max-w-2xl">
-      <p class="eyebrow">// Projet sur-mesure</p>
-      <h2 class="mt-4 title-xl">Une idée précise&nbsp;? <span class="text-brand">Parlons-en.</span></h2>
-      <p class="mt-4 text-lg text-slate-700 dark:text-slate-300">
-        Vous avez une inspiration précise ou des demandes complexes&nbsp;? Je conçois un projet dédié : cadrage, maquette, itérations, livraison et suivi.
-      </p>
-      <a href="/contact/" class="btn-primary mt-6">Démarrer un cadrage</a>
+<!-- Sur-mesure : pleine largeur, mot géant en fond qui glisse au défilement -->
+<section class="bleed cta-stage mt-28 md:mt-40">
+  <p class="cta-ghost text-outline" data-depth="-0.35" aria-hidden="true">sur-mesure · sur-mesure · sur-mesure</p>
+  <div class="container-xl relative">
+    <div class="card glass-fluted soft-3d overflow-hidden !p-8 md:!p-14 lg:mr-24">
+      <div class="orb absolute -right-16 -bottom-20 h-64 w-64 opacity-70 hidden md:block" aria-hidden="true"></div>
+      <div class="relative max-w-2xl">
+        <p class="eyebrow">// Projet sur-mesure</p>
+        <h2 class="mt-4 title-xl">Une idée précise&nbsp;? <span class="text-brand">Parlons-en.</span></h2>
+        <p class="mt-4 text-lg text-slate-700 dark:text-slate-300">
+          Vous avez une inspiration précise ou des demandes complexes&nbsp;? Je conçois un projet dédié : cadrage, maquette, itérations, livraison et suivi.
+        </p>
+        <a href="/contact/" class="btn-primary mt-6">Démarrer un cadrage</a>
+      </div>
     </div>
   </div>
 </section>
+
+<script defer src="/assets/js/depth.js"></script>

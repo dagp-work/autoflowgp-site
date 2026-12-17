@@ -11,41 +11,43 @@
   {# Validation Google Search Console (propriété https://www.autoflowgp.com/) — ne pas supprimer #}
   <meta name="google-site-verification" content="BBjvKVB3gQTOsTLPLL2l1PUMvHmmH4TGztjl3GWPwRw" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/main.css" />
   <script defer src="/assets/js/alpine.min.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-black dark:text-slate-200 antialiased">
+<body class="bg-paper text-slate-800 dark:bg-black dark:text-slate-200 antialiased">
   {# Fond du site : plan d'architecte + halos (décoratif, voir tailwind.css) #}
   <div class="ambient" aria-hidden="true"></div>
-  <header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-50 border-b border-white/60 bg-white/60 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-black/60">
-    <nav class="container-xl flex items-center justify-between h-16" aria-label="Navigation principale">
-      <a href="/" class="flex items-center gap-2">
-        <img src="/assets/img/logo.png" alt="AutoFlowGP" class="h-16 w-auto" />
-        <span class="font-semibold">AutoFlowGP</span>
+  {# Barre du haut : dock flottant couleur encre (le logo lumineux a besoin d'un fond sombre) #}
+  <header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-50 px-3 pt-3">
+    <nav class="dock" aria-label="Navigation principale">
+      <a href="/" class="shrink-0 -my-1" aria-label="AutoFlowGP, accueil">
+        <img src="/assets/img/logo-wordmark.webp" width="360" height="87" alt="AutoFlowGP" class="h-10 w-auto sm:h-11" />
       </a>
 
       <!-- Menu ordinateur -->
-      <ul class="hidden md:flex items-center gap-6">
-        {% for item in site.navigation %}
-        <li><a href="{{ item.href }}" class="hover:text-primary-700 dark:hover:text-primary-300{% if page.url == item.href %} text-primary-700 dark:text-primary-400 font-medium{% endif %}">{{ item.label }}</a></li>
-        {% endfor %}
+      <ul class="hidden md:flex items-center gap-1">
+        {% for item in site.navigation %}{% if item.href != "/contact/" %}
+        <li><a href="{{ item.href }}" class="dock-link"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endif %}{% endfor %}
       </ul>
+      <div class="hidden md:block"><a href="/contact/" class="btn-primary"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Parler de votre cas</a></div>
 
       <!-- Bouton menu mobile -->
-      <button type="button" @click="open = !open" class="md:hidden -mr-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-neutral-800"
+      <button type="button" @click="open = !open" class="md:hidden p-2.5 rounded-full text-slate-200 hover:bg-white/10"
               :aria-expanded="open.toString()" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
-        <svg x-show="!open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="!open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
         <svg x-show="open" x-cloak class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </nav>
 
     <!-- Menu mobile -->
-    <ul id="menu-mobile" x-show="open" x-cloak x-transition.opacity @click.outside="open = false"
-        class="md:hidden border-t bg-white/90 backdrop-blur-xl dark:bg-black/90 container-xl py-2">
+    <ul id="menu-mobile" x-show="open" x-cloak x-transition.opacity @click.outside="open = false" class="dock-panel md:hidden">
       {% for item in site.navigation %}
-      <li><a href="{{ item.href }}" @click="open = false" class="block py-3 text-lg hover:text-primary-700 dark:hover:text-primary-300{% if page.url == item.href %} text-primary-700 dark:text-primary-400 font-medium{% endif %}">{{ item.label }}</a></li>
+      <li><a href="{{ item.href }}" @click="open = false" class="block rounded-2xl px-4 py-3 text-lg font-medium hover:bg-white/10 hover:text-white{% if page.url == item.href %} bg-white/10 text-white{% endif %}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
       {% endfor %}
     </ul>
   </header>
