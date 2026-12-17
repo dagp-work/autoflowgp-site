@@ -239,5 +239,144 @@
   .card, .glass { box-shadow: none; backdrop-filter: none; background: #fff; }
 }
 
+/* --------------------------------------------------------------------------
+   Profondeur (accueil) : composition cassée + 3D légère en CSS
+   Les variables --tx/--ty/--py/--spread/--mx/--my sont posées par /assets/js/depth.js ;
+   sans JS ou avec « moins d'animations », tout reste à 0 = page statique.
+   -------------------------------------------------------------------------- */
+html, body { overflow-x: clip; } /* les sections pleine largeur ne créent pas de défilement horizontal */
+
+/* Sortir du conteneur : section pleine largeur, contenu un peu plus large que le reste */
+.bleed { width: 100vw; margin-left: calc(50% - 50vw); }
+.wide { @apply max-w-7xl mx-auto px-4; }
+
+/* Hero en affiche */
+.hero-grid { display: grid; gap: 2rem; grid-template-areas: "copy" "stack" "lede"; }
+.hero-copy { grid-area: copy; } .hero-stack { grid-area: stack; } .hero-lede { grid-area: lede; }
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: 7fr 5fr; grid-template-areas: "copy stack" "lede stack"; column-gap: 2rem; row-gap: 2.5rem; }
+}
+.text-poster {
+  font-size: clamp(2.9rem, 8.6vw, 7.25rem);
+  line-height: 0.9; letter-spacing: -0.04em; font-weight: 900;
+}
+
+/* Pile 3D : plaques de verre empilées en perspective */
+.stack3d { perspective: 1400px; display: grid; place-items: center; min-height: 18rem; margin-top: 1.5rem; --orb-z: 11rem; --gap-z: 2rem; }
+.stack3d .scene {
+  position: relative; width: 13.5rem; height: 9rem; transform-style: preserve-3d;
+  transform: rotateX(calc(56deg + var(--my, 0deg))) rotateZ(calc(-36deg + var(--mx, 0deg)));
+  transition: transform 1s cubic-bezier(.16, 1, .3, 1);
+  translate: 0 1.5rem;
+}
+.stack3d .layer {
+  position: absolute; inset: 0; border-radius: 1.25rem; padding: 0.9rem 1rem;
+  display: flex; align-items: flex-end; gap: 0.6rem;
+  font: 500 12px/1.2 theme("fontFamily.mono"); letter-spacing: 0.06em;
+  @apply text-slate-700 dark:text-slate-200;
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.95);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(37 99 235 / 0.14), 0 24px 30px -18px rgb(15 23 42 / 0.35);
+  transform: translateZ(calc(var(--i) * (var(--gap-z) + var(--spread, 0) * 2.4rem)));
+  transition: transform 1.1s cubic-bezier(.16, 1, .3, 1);
+}
+@media (prefers-color-scheme: dark) {
+  .stack3d .layer {
+    background: rgb(23 23 23 / 0.78); border-color: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(96 165 250 / 0.18), 0 24px 34px -18px rgb(0 0 0 / 0.9);
+  }
+}
+.stack3d .layer-base { background: transparent; box-shadow: none; border: 1px dashed rgb(37 99 235 / 0.4); align-items: flex-start; }
+.stack3d .layer-tag { @apply text-primary-700 dark:text-primary-400; font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; }
+.stack3d .layer-name { white-space: nowrap; }
+.stack3d .layer-num { @apply text-primary-700 dark:text-primary-400; font-weight: 700; }
+.stack3d .layer-dot { margin-left: auto; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: theme("colors.primary.600"); box-shadow: 0 0 0 4px rgb(59 130 246 / 0.2); align-self: center; }
+.stack3d .layer-top { @apply text-slate-900 dark:text-white; font-weight: 700; flex-wrap: wrap; }
+.stack3d .layer-rule { width: 3rem; flex-basis: 100%; max-width: 3rem; }
+.stack3d .scene-orb {
+  position: absolute; width: 4.5rem; height: 4.5rem; left: 62%; top: 4%;
+  transform: translateZ(calc(var(--orb-z) + var(--spread, 0) * 5rem)) rotateZ(36deg) rotateX(-56deg);
+  animation: none; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1);
+}
+@media (min-width: 640px) { .stack3d .scene { width: 18rem; height: 12rem; } .stack3d { min-height: 26rem; --orb-z: 13rem; --gap-z: 2.6rem; } .stack3d .scene-orb { width: 5.5rem; height: 5.5rem; } }
+@media (min-width: 1024px) { .stack3d { min-height: 34rem; margin-top: 0; --orb-z: 15rem; } .stack3d .scene { width: 21rem; height: 14rem; translate: 0 5rem; } .stack3d .layer { font-size: 13px; } }
+
+/* Bandeau d'outils : pleine largeur, incliné, défilement continu */
+.tool-band { margin-top: 1rem; padding: 3.5rem 0; overflow: hidden; }
+.tool-band-strip {
+  width: 104%; margin-left: -2%; transform: rotate(-2deg);
+  @apply bg-slate-900 text-white dark:bg-neutral-900 dark:text-slate-100;
+  border-block: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 24px 40px -24px rgb(15 23 42 / 0.6);
+}
+.tool-band-inner { display: flex; width: max-content; animation: band-scroll 28s linear infinite; }
+.tool-track { display: flex; flex-shrink: 0; }
+.tool-track li {
+  display: flex; align-items: center; gap: 2.5rem; padding: 1.1rem 0 1.1rem 2.5rem;
+  font-weight: 900; font-size: clamp(1.5rem, 3.4vw, 2.75rem); letter-spacing: -0.02em; text-transform: uppercase;
+}
+.tool-track li::after { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 9999px; background: var(--brand-grad); }
+@keyframes band-scroll { to { transform: translateX(-50%); } }
+
+/* 24/7 qui déborde du haut de sa carte */
+.mega-247 { font-size: clamp(5.5rem, 17vw, 12.5rem); margin-top: -0.2em; translate: 0 var(--py, 0); }
+@media (min-width: 1024px) { .mega-247 { margin-top: -0.55em; } }
+
+/* Méthode : étapes en escalier, numéros géants derrière */
+.steps { display: grid; gap: 2.5rem; }
+.step { padding-top: 3rem !important; padding-bottom: 2.5rem !important; overflow: visible; }
+@media (min-width: 1024px) { .steps { gap: 4.5rem; padding-top: 2rem; } }
+@media (min-width: 640px) {
+  .step:nth-child(2) { margin-left: 3rem; } .step:nth-child(3) { margin-left: 6rem; } .step:nth-child(4) { margin-left: 9rem; }
+}
+.step-ghost {
+  position: absolute; right: 1.25rem; top: -2.6rem; pointer-events: none;
+  font-weight: 900; line-height: 1; letter-spacing: -0.05em; font-size: clamp(4.5rem, 9vw, 7rem);
+  @apply text-outline text-primary-700 dark:text-primary-400;
+  translate: 0 var(--py, 0);
+}
+
+/* Packs : celui du milieu avance vers le lecteur */
+@media (min-width: 768px) {
+  .packs-3d > section { align-items: center; }
+  .packs-3d > section > div:nth-child(2) { translate: 0 -1.5rem; padding-block: 2.5rem; }
+}
+.packs-3d > section > div { --lift: 0; }
+.packs-3d > section > div:nth-child(2) {
+  box-shadow: inset 0 2px 1px rgb(255 255 255 / 0.7), 0 0 0 1px rgb(37 99 235 / 0.25), 0 40px 60px -30px rgb(37 99 235 / 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  .packs-3d > section > div:nth-child(2) { box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.12), 0 0 0 1px rgb(96 165 250 / 0.3), 0 40px 60px -30px rgb(37 99 235 / 0.55); }
+}
+
+/* CTA : mot géant en contour qui glisse derrière la carte */
+.cta-stage { position: relative; padding-top: clamp(5rem, 11vw, 10rem); padding-bottom: 3rem; overflow: hidden; }
+.cta-ghost {
+  position: absolute; top: 0; left: 0; white-space: nowrap; pointer-events: none; user-select: none;
+  font-weight: 900; font-size: clamp(5rem, 16vw, 14rem); line-height: 1; letter-spacing: -0.04em;
+  @apply text-slate-300 dark:text-neutral-800;
+  translate: var(--py, 0) 0;
+}
+
+/* Inclinaison au survol (souris uniquement, posée par depth.js) */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg));
+  transition: transform .6s cubic-bezier(.16, 1, .3, 1), box-shadow .3s;
+  will-change: transform;
+}
+[data-tilt].is-tilting {
+  transition-duration: .15s;
+  background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.35), transparent 45%);
+}
+@media (prefers-color-scheme: dark) {
+  [data-tilt].is-tilting { background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.07), transparent 45%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-band-inner { animation: none; }
+  .stack3d .scene, .stack3d .layer, [data-tilt] { transition: none; }
+}
+@media print { .stack3d, .tool-band, .cta-ghost { display: none !important; } }
+
 /* Alpine.js : masque les éléments x-cloak avant le chargement du script */
 [x-cloak] { display: none !important; }
